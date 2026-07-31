@@ -3,251 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة أماكن الأولاد والبنات</title>
+    <title>نظام إدارة المناوبات - Kidzania</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <!-- الهيدر -->
     <div class="header">
         <div class="logo-container">
-            <img src="https://imgs.search.brave.com/4fuPiV4LrNpdXZ57QijX95Fd7yKZ5zqrxv4Mz9FavUU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly8xMDAw/bG9nb3MubmV0L3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDIxLzA0/L0tpZFphbmlhLUxv/Z28tMTk5OS01MDB4/MzAwLnBuZw" alt="Kidzania" class="logo-img">
+            <img src="KidZania-Logo-1999-500x300.webp" alt="Kidzania" class="logo-img">
             <span class="app-title">نظام إدارة المناوبات</span>
         </div>
         <div class="header-actions">
             <div class="templates-dropdown">
-                <button class="theme-toggle" id="templatesBtn" title="قوالب الأماكن">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="14" width="7" height="7"></rect>
-                        <rect x="3" y="14" width="7" height="7"></rect>
-                    </svg>
-                </button>
+                <button class="theme-toggle" id="templatesBtn" title="قوالب الأماكن">📋</button>
                 <div class="templates-menu" id="templatesMenu">
-                    <div class="templates-menu-header">
-                        <span>قوالب الأماكن</span>
-                    </div>
-                    <div class="templates-list" id="templatesList">
-                        <div class="templates-empty">لا توجد قوالب محفوظة</div>
-                    </div>
+                    <div class="templates-menu-header"><span>قوالب الأماكن</span></div>
+                    <div class="templates-list" id="templatesList"><div class="templates-empty">لا توجد قوالب</div></div>
                     <div class="templates-menu-footer">
-                        <button class="btn btn-primary btn-sm" id="saveAsTemplateBtn">
-                            حفظ كقالب جديد
-                        </button>
+                        <button class="btn btn-primary btn-sm" id="saveTemplateBtn">حفظ كقالب</button>
                     </div>
                 </div>
             </div>
             <div class="templates-dropdown">
-                <button class="theme-toggle" id="peopleTemplatesBtn" title="قوالب الأشخاص">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="9" cy="7" r="4"></circle>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
-                </button>
+                <button class="theme-toggle" id="peopleTemplatesBtn" title="قوالب الأشخاص">👥</button>
                 <div class="templates-menu" id="peopleTemplatesMenu">
-                    <div class="templates-menu-header">
-                        <span>قوالب الأشخاص</span>
-                    </div>
-                    <div class="templates-list" id="peopleTemplatesList">
-                        <div class="templates-empty">لا توجد قوالب محفوظة</div>
-                    </div>
+                    <div class="templates-menu-header"><span>قوالب الأشخاص</span></div>
+                    <div class="templates-list" id="peopleTemplatesList"><div class="templates-empty">لا توجد قوالب</div></div>
                     <div class="templates-menu-footer">
-                        <button class="btn btn-primary btn-sm" id="saveAsPeopleTemplateBtn">
-                            حفظ كقالب جديد
-                        </button>
+                        <button class="btn btn-primary btn-sm" id="savePeopleTemplateBtn">حفظ كقالب</button>
                     </div>
                 </div>
             </div>
-            <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">
-                <svg viewBox="0 0 24 24" id="themeIcon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <circle cx="12" cy="12" r="5" fill="currentColor"/>
-                    <line x1="12" y1="1" x2="12" y2="3"/>
-                    <line x1="12" y1="21" x2="12" y2="23"/>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                    <line x1="1" y1="12" x2="3" y2="12"/>
-                    <line x1="21" y1="12" x2="23" y2="12"/>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                </svg>
-            </button>
+            <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">🌙</button>
         </div>
     </div>
 
     <div class="container">
-        <!-- اللوحة الجانبية الوحيدة -->
+        <!-- اللوحة الجانبية -->
         <aside class="side-panel" id="sidePanel">
-
-            <!-- التبويبات -->
             <nav class="panel-tabs">
-                <button class="panel-tab active" data-tab="people" onclick="switchTab('people')">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                    الأشخاص
-                </button>
-                <button class="panel-tab" data-tab="shiftsManagement" onclick="switchTab('shiftsManagement')">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 5.66"/></svg>
-                    المناوبات
-                </button>
-                <button class="panel-tab" data-tab="managers" onclick="switchTab('managers')">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    المسؤولين
-                </button>
-                <button class="panel-tab" data-tab="notes" onclick="switchTab('notes')">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    ملاحظات
-                </button>
-                <button class="panel-tab" data-tab="settings" onclick="switchTab('settings')">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09"/></svg>
-                    إعدادات
-                </button>
+                <button class="panel-tab active" data-tab="people" onclick="switchTab('people')">👤 الأشخاص</button>
+                <button class="panel-tab" data-tab="shiftsManagement" onclick="switchTab('shiftsManagement')">📋 المناوبات</button>
+                <button class="panel-tab" data-tab="managers" onclick="switchTab('managers')">👨‍💼 المسؤولين</button>
+                <button class="panel-tab" data-tab="notes" onclick="switchTab('notes')">📝 ملاحظات</button>
+                <button class="panel-tab" data-tab="settings" onclick="switchTab('settings')">⚙️ إعدادات</button>
             </nav>
 
             <!-- تبويب: الأشخاص -->
             <div class="tab-content active" id="tabPeople">
-                <!-- قسم طلبات الاستراحة -->
-                <div class="break-requests-section" id="breakRequestsSection">
-                    <div class="section-header">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M10 8v4l3 3"/>
-                        </svg>
-                        <span>طلبات الاستراحة</span>
-                        <span class="badge" id="pendingBreaksCount">0</span>
-                    </div>
-                    <div class="break-requests-list" id="breakRequestsList">
-                        <div style="text-align: center; color: var(--text-muted); font-size: 12px;">لا توجد طلبات معلقة</div>
-                    </div>
-                </div>
-
-                <!-- أزرار الإجراءات -->
                 <div class="action-bar">
-                    <button class="btn btn-swap" id="swapAll" title="تبديل كل الأماكن">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-                        تبديل الكل
-                    </button>
-                    <button class="btn btn-schedule" id="showScheduleBtn" title="جدول المناوبات">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        الجدول
-                    </button>
-                    <button class="btn btn-danger-sm" id="clearAll" title="مسح كل البيانات">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                    </button>
+                    <button class="btn btn-swap" id="swapAllBtn">🔄 تبديل الكل</button>
+                    <button class="btn btn-add" id="bulkPlaceBtn" onclick="openBulkPlaceModal()">👥 وضع جماعي</button>
+                    <button class="btn btn-add" id="autoPlaceBtn">📌 وضع الأشخاص</button>
+                    <button class="btn btn-schedule" id="showScheduleBtn">📅 الجدول</button>
+                    <button class="btn btn-danger-sm" id="clearAllBtn">🗑️</button>
                 </div>
-
-                <!-- شريط الأدوات -->
-                <div class="people-toolbar">
-                    <button class="btn btn-add btn-sm" id="addChildBtn">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        إضافة شخص
-                    </button>
-                    <button class="btn btn-waiting-toggle btn-sm" id="waitingToggleBtn" onclick="toggleWaitingList()">
-                        <span class="wt-badge" id="waitingCount">0</span>
-                        الانتظار
-                    </button>
+                <div class="children-list" id="shiftPersonsList">
+                    <p class="empty-message">لا يوجد أشخاص - اضغط على الخريطة لإضافة مكان</p>
                 </div>
-
-                <!-- قائمة الانتظار -->
-                <div class="waiting-collapsed" id="waitingCollapsed">
+                <div class="waiting-section" id="waitingSection">
+                    <div class="waiting-header" onclick="toggleWaitingList()">
+                        <span>📋 في الانتظار (<span id="waitingCount">0</span>)</span>
+                        <span class="waiting-arrow" id="waitingArrow">◀</span>
+                    </div>
                     <div class="waiting-list" id="waitingList"></div>
                 </div>
-
-                <!-- قائمة الأشخاص -->
-                <div class="children-list" id="shiftPersonsList">
-                    <p class="empty-message">لا يوجد أشخاص - اضف شخص جديد</p>
-                </div>
             </div>
 
-            <!-- تبويب: إدارة المناوبات -->
-            <div class="tab-content" id="tabShiftsManagement">
-                <div class="shift-top-actions">
-                    <button class="btn btn-primary btn-block" id="addNewShiftBtn">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        + إضافة مناوبة جديدة
-                    </button>
-                    <button class="btn btn-add btn-block" id="createPersonForShiftBtn" onclick="openChildModalForShift()">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-                        + إنشاء شخص جديد
-                    </button>
-                </div>
-
-                <div class="shift-management-card" data-shift="morning">
-                    <div class="shift-card-header morning">
-                        <span class="shift-icon">☀️</span>
-                        <strong>الصباحي</strong>
-                        <small id="morningTimeDisplay">8 ص - 2 م</small>
-                    </div>
-                    <div class="shift-members-list" id="morningMembersList"></div>
-                    <button class="btn btn-primary btn-sm btn-add-member btn-block" data-shift="morning">+ إضافة عضو</button>
-                </div>
-
-                <div class="shift-management-card" data-shift="evening">
-                    <div class="shift-card-header evening">
-                        <span class="shift-icon">🌅</span>
-                        <strong>المسائي</strong>
-                        <small id="eveningTimeDisplay">2 م - 10 م</small>
-                    </div>
-                    <div class="shift-members-list" id="eveningMembersList"></div>
-                    <button class="btn btn-primary btn-sm btn-add-member btn-block" data-shift="evening">+ إضافة عضو</button>
-                </div>
-
-                <div class="shift-management-card" data-shift="night">
-                    <div class="shift-card-header night">
-                        <span class="shift-icon">🌙</span>
-                        <strong>الليلي</strong>
-                        <small id="nightTimeDisplay">10 م - 8 ص</small>
-                    </div>
-                    <div class="shift-members-list" id="nightMembersList"></div>
-                    <button class="btn btn-primary btn-sm btn-add-member btn-block" data-shift="night">+ إضافة عضو</button>
-                </div>
-            </div>
+            <!-- تبويب: المناوبات -->
+            <div class="tab-content" id="tabShiftsManagement"></div>
 
             <!-- تبويب: المسؤولين -->
             <div class="tab-content" id="tabManagers">
                 <div class="shift-managers-section">
-                    <div class="shift-card-header morning" style="border-radius: var(--radius) var(--radius) 0 0;">
-                        <div class="shift-header-info">
-                            <span class="shift-icon">☀️</span>
-                            <div><strong>الصباحي</strong><small class="shift-time-badge">8 ص - 2 م</small></div>
-                        </div>
-                    </div>
-                    <div class="shift-manager-select">
-                        <label class="sg-label">المسؤول:</label>
-                        <select id="morningManager" class="sg-select-full"><option value="">-- اختر المسؤول --</option></select>
-                    </div>
+                    <div class="shift-card-header morning"><span class="shift-icon">☀️</span><strong>الصباحي</strong></div>
+                    <select id="morningManager" class="sg-select-full"><option value="">-- اختر المسؤول --</option></select>
                 </div>
-
                 <div class="shift-managers-section">
-                    <div class="shift-card-header evening" style="border-radius: var(--radius) var(--radius) 0 0;">
-                        <div class="shift-header-info">
-                            <span class="shift-icon">🌅</span>
-                            <div><strong>المسائي</strong><small class="shift-time-badge">2 م - 10 م</small></div>
-                        </div>
-                    </div>
-                    <div class="shift-manager-select">
-                        <label class="sg-label">المسؤول:</label>
-                        <select id="eveningManager" class="sg-select-full"><option value="">-- اختر المسؤول --</option></select>
-                    </div>
+                    <div class="shift-card-header evening"><span class="shift-icon">🌅</span><strong>المسائي</strong></div>
+                    <select id="eveningManager" class="sg-select-full"><option value="">-- اختر المسؤول --</option></select>
                 </div>
-
                 <div class="shift-managers-section">
-                    <div class="shift-card-header night" style="border-radius: var(--radius) var(--radius) 0 0;">
-                        <div class="shift-header-info">
-                            <span class="shift-icon">🌙</span>
-                            <div><strong>الليلي</strong><small class="shift-time-badge">10 م - 8 ص</small></div>
-                        </div>
-                    </div>
-                    <div class="shift-manager-select">
-                        <label class="sg-label">المسؤول:</label>
-                        <select id="nightManager" class="sg-select-full"><option value="">-- اختر المسؤول --</option></select>
-                    </div>
+                    <div class="shift-card-header night"><span class="shift-icon">🌙</span><strong>الليلي</strong></div>
+                    <select id="nightManager" class="sg-select-full"><option value="">-- اختر المسؤول --</option></select>
                 </div>
-
-                <button class="btn btn-primary btn-block" id="saveShiftManagers">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    حفظ المسؤولين
-                </button>
+                <button class="btn btn-primary btn-block" id="saveManagersBtn">💾 حفظ المسؤولين</button>
             </div>
 
             <!-- تبويب: الملاحظات -->
@@ -255,42 +95,22 @@
                 <div class="settings-group">
                     <label class="sg-label">ملاحظات عامة</label>
                     <textarea id="notesTextarea" class="sg-textarea" placeholder="اكتب ملاحظاتك هنا..."></textarea>
-                    <button class="btn btn-secondary btn-block" id="saveNotes" style="margin-top:8px;">حفظ الملاحظة</button>
+                    <button class="btn btn-secondary btn-block" id="saveNotesBtn" style="margin-top:8px">💾 حفظ</button>
                 </div>
             </div>
 
             <!-- تبويب: الإعدادات -->
             <div class="tab-content" id="tabSettings">
                 <div class="settings-group">
-                    <label class="sg-label">بداية المناوبة</label>
-                    <div class="sg-row">
-                        <input type="number" id="scheduleStart" value="0" min="0" max="23" class="sg-input">
-                        <select id="scheduleStartPeriod" class="sg-select">
-                            <option value="AM">صباحاً</option>
-                            <option value="PM">مساءً</option>
-                        </select>
-                    </div>
+                    <label class="sg-label">بداية المناوبة (ساعة)</label>
+                    <input type="number" id="scheduleStart" value="0" min="0" max="23" class="sg-input-full">
                 </div>
                 <div class="settings-group">
                     <label class="sg-label">مدة كل فترة (دقيقة)</label>
-                    <div class="duration-presets">
-                        <button class="preset-btn" onclick="setDuration(60, event)">ساعة</button>
-                        <button class="preset-btn active" onclick="setDuration(120, event)">ساعتين</button>
-                        <button class="preset-btn" onclick="setDuration(30, event)">30 دقيقة</button>
-                    </div>
                     <input type="number" id="scheduleDuration" value="120" min="1" max="180" class="sg-input-full">
                 </div>
-                <button class="btn btn-primary btn-block" id="applySettings">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    حفظ التوقيت
-                </button>
-                <div class="settings-divider"></div>
-                <button class="btn btn-danger btn-block" id="clearAllSettings">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                    مسح كل البيانات
-                </button>
+                <button class="btn btn-primary btn-block" id="applySettingsBtn">💾 حفظ الإعدادات</button>
             </div>
-
         </aside>
 
         <!-- الخريطة -->
@@ -300,32 +120,19 @@
                 <div class="countdown-time" id="countdownTime">00:00</div>
                 <div class="countdown-next">الساعة <span id="nextSwapTime">00:00</span></div>
             </div>
-
             <div class="map-container" id="mapContainer">
-                <img src="WhatsApp Image 2026-06-18 at 8.44.44 PM.jpeg" alt="خريطة المجمع" id="mapImage" usemap="#mapAreas">
+                <img src="WhatsApp Image 2026-06-18 at 8.44.44 PM.jpeg" alt="خريطة المجمع" id="mapImage">
                 <div class="markers-layer" id="markersLayer"></div>
             </div>
-
             <div class="map-bottom-controls">
-                <button class="btn btn-primary" id="swapTwoPlacesBtn" style="display: flex; align-items: center; gap: 8px;" title="تبديل بين مكانين">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
-                    </svg>
-                    تبديل بين مكانين
-                </button>
-                <div id="swapSelectionInfo" class="swap-info-bottom" style="display: none;">اختر المكان الأول</div>
-                <button class="btn btn-secondary" id="cancelSwapBtn" style="display: none;" title="إلغاء">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                    إلغاء
-                </button>
+                <button class="btn btn-primary" id="swapTwoBtn">🔄 تبديل بين مكانين</button>
+                <div id="swapInfo" class="swap-info-bottom" style="display:none">اختر المكان الأول</div>
+                <button class="btn btn-secondary" id="cancelSwapBtn" style="display:none">✕ إلغاء</button>
             </div>
         </main>
     </div>
 
-    <!-- نافذة إضافة/تعديل مكان -->
+    <!-- نافذة إضافة مكان -->
     <div class="modal" id="markerModal">
         <div class="modal-content">
             <h3 id="markerModalTitle">إضافة مكان جديد</h3>
@@ -333,81 +140,47 @@
                 <input type="hidden" id="markerId">
                 <input type="hidden" id="markerX">
                 <input type="hidden" id="markerY">
-
                 <div class="form-group">
-                    <label for="markerName">اسم المكان:</label>
-                    <input type="text" id="markerName" placeholder="مثال: المقهى، ساحة اللعب، الحمام...">
-                    <small style="color: var(--text-muted); font-size: 12px; margin-top: 4px; display: block;">
-                        اسم اختياري لتحديد المكان
-                    </small>
+                    <label>اسم المكان:</label>
+                    <input type="text" id="markerName" placeholder="مثال: المقهى، ساحة اللعب...">
                 </div>
-
                 <div class="form-group">
-                    <label for="markerType">نوع المكان (من يستخدمه):</label>
-                    <select id="markerType" required>
-                        <option value="mixed">مختلط (بنات وأولاد)</option>
-                        <option value="girls">بنات فقط</option>
-                        <option value="boys">أولاد فقط</option>
-                    </select>
+                    <label>نوع المكان:</label>
+                    <select id="markerType"><option value="mixed">مختلط</option><option value="girls">بنات فقط</option><option value="boys">أولاد فقط</option></select>
                 </div>
-
                 <div class="form-group">
-                    <label for="markerPositionType">نوع المكان:</label>
-                    <select id="markerPositionType" required>
-                        <option value="sitting">جلوس (قاعدة)</option>
-                        <option value="standing">وقوف (منصة)</option>
-                    </select>
-                    <small style="color: var(--text-muted); font-size: 12px; margin-top: 4px; display: block;">
-                        حدد إذا كان المكان للجلوس أو الوقوف
-                    </small>
+                    <label>نوع الموقع:</label>
+                    <select id="markerPositionType"><option value="sitting">جلوس</option><option value="standing">وقوف</option></select>
                 </div>
-
-                <div class="form-group" style="background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius); border: 1px dashed var(--border-color);">
-                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                        <input type="checkbox" id="markerAllowBreak">
-                        <span style="font-weight: 600;">هذا المكان "break-able"</span>
+                <div class="form-group">
+                    <label>الشخص في هذا المكان:</label>
+                    <select id="markerChild"><option value="">-- لا يوجد --</option></select>
+                </div>
+                <div class="form-group">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                        <input type="checkbox" id="markerCanBeEmpty" checked style="width:18px;height:18px">
+                        يمكن أن يكون المكان فاضي
                     </label>
-                    <small style="color: var(--text-muted); font-size: 11px; display: block; margin-top: 6px;">
-                        عند تفعيل هذا الخيار، عندما يذهب الشخص لاستراحة، لن يتم استبداله بأحد آخر
-                    </small>
                 </div>
-
-                <div class="form-group">
-                    <label for="markerChild">الولد/البنت في هذا المكان:</label>
-                    <select id="markerChild">
-                        <option value="">-- لا يوجد --</option>
-                    </select>
-                </div>
-
                 <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">حفظ</button>
-                    <button type="button" class="btn btn-danger" id="deleteMarkerBtn">حذف</button>
+                    <button type="submit" class="btn btn-primary">💾 حفظ</button>
+                    <button type="button" class="btn btn-danger" onclick="deleteMarker()">🗑️ حذف</button>
                     <button type="button" class="btn btn-secondary" onclick="closeModal('markerModal')">إلغاء</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- نافذة إضافة/تعديل ولد/بنت -->
+    <!-- نافذة إضافة شخص -->
     <div class="modal" id="childModal">
         <div class="modal-content child-modal-content">
             <h3 id="childModalTitle">إضافة شخص</h3>
             <form id="childForm">
                 <input type="hidden" id="childId">
-
-                <div class="form-group">
-                    <label for="childName">الاسم:</label>
-                    <input type="text" id="childName" required>
+                <div class="form-group"><label>الاسم:</label><input type="text" id="childName" required></div>
+                <div class="form-group"><label>النوع:</label>
+                    <select id="childGender"><option value="girl">بنت</option><option value="boy">ولد</option></select>
                 </div>
-
-                <div class="form-group">
-                    <label for="childGender">النوع:</label>
-                    <select id="childGender" required>
-                        <option value="girl">بنت</option>
-                        <option value="boy">ولد</option>
-                    </select>
-                </div>
-
                 <div class="form-group">
                     <label>الصورة:</label>
                     <div class="photo-options">
@@ -418,174 +191,49 @@
                         </div>
                         <div class="photo-option">
                             <input type="radio" id="photoIcon" name="photoOption" value="icon">
-                            <label for="photoIcon">أيقونة جاهزة</label>
-                            <div class="icons-grid" id="iconsGrid">
-                                <!-- الأيقونات ستضاف هنا -->
-                            </div>
+                            <label for="photoIcon">أيقونة</label>
+                            <div class="icons-grid" id="iconsGrid"></div>
                         </div>
                     </div>
                 </div>
-
                 <div class="preview-area">
-                    <label>معاينة الصورة:</label>
-                    <div class="photo-preview" id="photoPreview">
-                        <span>لا توجد صورة</span>
+                    <label>معاينة:</label>
+                    <div class="photo-preview" id="photoPreview"><span>لا توجد صورة</span></div>
+                </div>
+                <div class="form-group"><label>اللقب:</label>
+                    <div class="badge-options">
+                        <label class="badge-option"><input type="radio" name="badgeOption" value="" checked><span>بدون</span></label>
+                        <label class="badge-option"><input type="radio" name="badgeOption" value="👑"><span>👑 مميز</span></label>
+                        <label class="badge-option"><input type="radio" name="badgeOption" value="⭐"><span>⭐ مسؤول</span></label>
                     </div>
                 </div>
-
+                <div class="form-group"><label>المكان:</label><select id="childMarker"><option value="">-- بدون مكان --</option></select></div>
                 <div class="form-group">
-                    <label>اللقب (اختياري):</label>
-                    <div class="badge-options" id="badgeOptions">
-                        <label class="badge-option">
-                            <input type="radio" name="badgeOption" value="" checked>
-                            <span>بدون لقب</span>
-                        </label>
-                        <label class="badge-option">
-                            <input type="radio" name="badgeOption" value="👑">
-                            <span>👑 مميز</span>
-                        </label>
-                        <label class="badge-option">
-                            <input type="radio" name="badgeOption" value="⭐">
-                            <span>⭐ مسؤول</span>
-                        </label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="childMarker">المكان (اختياري):</label>
-                    <select id="childMarker">
-                        <option value="">-- بدون مكان --</option>
+                    <label>📋 المنوابة:</label>
+                    <select id="childShift">
+                        <option value="">-- بدون مناوبة --</option>
+                        <option value="morning">☀️ الصباحي</option>
+                        <option value="evening">🌅 المسائي</option>
+                        <option value="night">🌙 الليلي</option>
                     </select>
-                    <small style="color: var(--text-muted); font-size: 12px; margin-top: 4px; display: block;">
-                        يمكن تعيين المكان لاحقاً من خلال تعديل الولد/البنت
-                    </small>
                 </div>
-
-                <div class="form-group" style="background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius); border: 1px solid var(--border-color);">
-                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--kidz-orange); margin-bottom: 10px;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        بيانات الشيفت
-                    </label>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                        <div>
-                            <label for="shiftStartHour" style="font-size: 12px;">من:</label>
-                            <div style="display: flex; gap: 4px;">
-                                <input type="number" id="shiftStartHour" min="1" max="12" value="" placeholder="--" style="width:60px">
-                                <select id="shiftStartPeriod" style="flex:1">
-                                    <option value="AM">ص</option>
-                                    <option value="PM">م</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label for="shiftEndHour" style="font-size: 12px;">لـ:</label>
-                            <div style="display: flex; gap: 4px;">
-                                <input type="number" id="shiftEndHour" min="1" max="12" value="" placeholder="--" style="width:60px">
-                                <select id="shiftEndPeriod" style="flex:1">
-                                    <option value="AM">ص</option>
-                                    <option value="PM">م</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <small style="color: var(--text-muted); font-size: 11px; margin-top: 6px; display: block;">
-                        مثال: من 6 ص لـ 2 م
-                    </small>
-                </div>
-
-                <div class="form-group">
-                    <label>حالة الشخص:</label>
-                    <div class="status-options" id="statusOptions">
-                        <label class="status-option-label" style="flex:1">
-                            <input type="radio" name="shiftStatus" value="waiting">
-                            <span class="status-badge status-waiting">⏳ عادي</span>
-                            <small style="display:block;font-size:9px;color:var(--text-muted);margin-top:2px;">مش في مكان</small>
-                        </label>
-                        <label class="status-option-label" style="flex:1;background:#d1fae5;border-radius:8px;padding:6px;border:2px solid #10b981;">
-                            <input type="radio" name="shiftStatus" value="ready">
-                            <span class="status-badge status-ready" style="background:#10b981;color:white;">✅ جاهز للبدل</span>
-                            <small style="display:block;font-size:9px;color:#047857;margin-top:2px;font-weight:700;">← يظهر في الانتظار</small>
-                        </label>
+                <div class="form-group" style="padding:8px;background:var(--bg-tertiary);border-radius:var(--radius-sm);border:1px solid var(--border-color)">
+                    <label style="margin-bottom:6px">☕ جدول البريك:</label>
+                    <div style="display:flex;gap:6px;align-items:center">
+                        <input type="time" id="childBreakTime" style="flex:1;padding:5px;border:1px solid var(--border-color);border-radius:var(--radius-xs);font-size:12px">
+                        <select id="childBreakDuration" style="flex:1;padding:5px;border:1px solid var(--border-color);border-radius:var(--radius-xs);font-size:12px">
+                            <option value="0">بدون بريك</option>
+                            <option value="15">15 دقيقة</option>
+                            <option value="30" selected>30 دقيقة</option>
+                            <option value="60">ساعة</option>
+                            <option value="90">ساعة ونص</option>
+                            <option value="120">ساعتين</option>
+                        </select>
                     </div>
                 </div>
-
                 <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">إضافة ولد وبنت</button>
+                    <button type="submit" class="btn btn-primary">💾 حفظ</button>
                     <button type="button" class="btn btn-secondary" onclick="closeModal('childModal')">إلغاء</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- تأكيد الحذف -->
-    <div class="modal" id="confirmModal">
-        <div class="modal-content confirm-modal">
-            <h3>تأكيد الحذف</h3>
-            <p id="confirmMessage">هل أنت متأكد من الحذف؟</p>
-            <div class="form-actions">
-                <button class="btn btn-danger" id="confirmDelete">تأكيد</button>
-                <button class="btn btn-secondary" onclick="closeModal('confirmModal')">إلغاء</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة حفظ قالب -->
-    <div class="modal" id="templateModal">
-        <div class="modal-content" style="max-width: 400px;">
-            <h3 style="display: flex; align-items: center; gap: 10px;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="14" width="7" height="7"></rect>
-                    <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
-                حفظ قالب الأماكن
-            </h3>
-            <form id="templateForm">
-                <div class="form-group">
-                    <label for="templateName">اسم القالب:</label>
-                    <input type="text" id="templateName" placeholder="مثال: تخطيط الصباح، أماكن المساء..." required>
-                    <small style="color: var(--text-muted); font-size: 12px; margin-top: 4px; display: block;">
-                        اختر اسماً تميّز هذا القالب
-                    </small>
-                </div>
-                <div class="form-group">
-                    <label>الأماكن المحفوظة في هذا القالب:</label>
-                    <div id="templatePreview" class="template-preview"></div>
-                </div>
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">حفظ القالب</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('templateModal')">إلغاء</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- نافذة حفظ قالب الأشخاص -->
-    <div class="modal" id="peopleTemplateModal">
-        <div class="modal-content" style="max-width: 450px;">
-            <h3 style="display: flex; align-items: center; gap: 10px;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                </svg>
-                حفظ قالب الأشخاص
-            </h3>
-            <form id="peopleTemplateForm">
-                <div class="form-group">
-                    <label for="peopleTemplateName">اسم القالب:</label>
-                    <input type="text" id="peopleTemplateName" placeholder="مثال: فريق الصباح، مجموعة المساء..." required>
-                </div>
-                <div class="form-group">
-                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                        <input type="checkbox" id="selectAllPeople" checked>
-                        تحديد الكل
-                    </label>
-                    <div id="peopleCheckboxes" class="people-checkboxes"></div>
-                </div>
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">حفظ القالب</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('peopleTemplateModal')">إلغاء</button>
                 </div>
             </form>
         </div>
@@ -594,91 +242,112 @@
     <!-- جدول المناوبات -->
     <div class="modal" id="scheduleModal">
         <div class="modal-content schedule-modal">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h3 style="margin: 0; display: flex; align-items: center; gap: 10px;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    جدول المناوبات لمدة 24 ساعة
-                </h3>
-                <button class="btn btn-secondary" onclick="closeModal('scheduleModal')" style="padding: 5px 15px;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+                <h3 style="margin:0">📅 جدول المناوبات</h3>
+                <button class="btn btn-secondary" onclick="closeModal('scheduleModal')">✕</button>
             </div>
-
-            <div id="scheduleContent" style="max-height: 70vh; overflow-y: auto;">
-                <p style="text-align: center; color: var(--text-muted);">جاري تحميل الجدول...</p>
+            <div style="display:flex;align-items:center;gap:8px;padding:10px;background:var(--bg-tertiary);border-radius:var(--radius);margin-bottom:12px">
+                <span style="font-size:12px;font-weight:700">⏰ الساعات:</span>
+                <button class="hour-btn active" data-hours="5" onclick="setScheduleHours(5)">5</button>
+                <button class="hour-btn" data-hours="6" onclick="setScheduleHours(6)">6</button>
+                <button class="hour-btn" data-hours="7" onclick="setScheduleHours(7)">7</button>
+                <button class="hour-btn" data-hours="24" onclick="setScheduleHours(24)">24</button>
             </div>
-
-            <div class="form-actions" style="margin-top: 20px;">
-                <button class="btn btn-secondary" onclick="closeModal('scheduleModal')">إغلاق</button>
-            </div>
+            <div id="scheduleContent" style="max-height:70vh;overflow-y:auto"><p style="text-align:center;color:var(--text-muted)">جاري التحميل...</p></div>
         </div>
     </div>
 
-    <!-- نافذة إضافة عضو للمناوبة -->
-    <div class="modal" id="addMemberModal">
-        <div class="modal-content" style="max-width: 400px;">
-            <h3>إضافة عضو للمناوبة</h3>
-            <input type="hidden" id="targetShiftId">
-
-            <div class="form-group">
-                <label>اختر الأشخاص:</label>
-                <div id="availableMembersList" class="members-select-list" style="max-height: 300px; overflow-y: auto;">
-                    <!-- قائمة الأشخاص المتاحين -->
-                </div>
-            </div>
-
-            <div class="form-actions">
-                <button type="button" class="btn btn-primary" id="confirmAddMembers" onclick="confirmAddMembers()">إضافة</button>
-                <button type="button" class="btn btn-secondary" onclick="closeModal('addMemberModal')">إلغاء</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة إضافة مناوبة جديدة -->
-    <div class="modal" id="addShiftModal">
-        <div class="modal-content">
-            <h3>إضافة مناوبة جديدة</h3>
-            <form id="addShiftForm">
-                <div class="form-group">
-                    <label for="shiftName">اسم المناوبة:</label>
-                    <input type="text" id="shiftName" placeholder="مثال: العيد، رمضان، مناوبة خاصة..." required>
-                </div>
-
-                <div class="form-group">
-                    <label>وقت المناوبة:</label>
-                    <div class="sg-row">
-                        <div style="flex: 1;">
-                            <label style="font-size: 11px; color: var(--text-muted);">من:</label>
-                            <input type="number" id="shiftStartHour" min="0" max="23" placeholder="0" required>
-                        </div>
-                        <div style="flex: 1;">
-                            <label style="font-size: 11px; color: var(--text-muted);">إلى:</label>
-                            <input type="number" id="shiftEndHour" min="0" max="23" placeholder="0" required>
-                        </div>
-                    </div>
-                    <small style="color: var(--text-muted); font-size: 11px;">استخدم نظام 24 ساعة (0 = منتصف الليل، 8 = 8 صباحاً، 14 = 2 ظهراً، 20 = 8 مساءً)</small>
-                </div>
-
+    <!-- قوالب الأشخاص -->
+    <div class="modal" id="peopleTemplateModal">
+        <div class="modal-content" style="max-width:400px">
+            <h3>💾 حفظ قالب أشخاص</h3>
+            <form id="peopleTemplateForm">
+                <div class="form-group"><label>اسم القالب:</label><input type="text" id="peopleTemplateName" required></div>
+                <div class="form-group"><label>الأشخاص:</label><div id="peopleCheckboxes"></div></div>
                 <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">إضافة المناوبة</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('addShiftModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">💾 حفظ</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('peopleTemplateModal')">إلغاء</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <script src="js/breakScheduler.js"></script>
+    <!-- قالب الأماكن -->
+    <div class="modal" id="templateModal">
+        <div class="modal-content" style="max-width:400px">
+            <h3>💾 حفظ قالب أماكن</h3>
+            <form id="templateForm">
+                <div class="form-group"><label>اسم القالب:</label><input type="text" id="templateName" required></div>
+                <div class="form-group"><label>الأماكن:</label><div id="templatePreview"></div></div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 حفظ</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('templateModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة الوضع الجماعي -->
+    <div class="modal" id="bulkPlaceModal">
+        <div class="modal-content" style="max-width:500px">
+            <h3>👥 الوضع الجماعي للأشخاص</h3>
+            <p style="font-size:11px;color:var(--text-muted);margin-bottom:10px">اختر الأشخاص اللي عايز تنزلهم - النظام هيختار أماكن متوافقة تلقائياً</p>
+            <div id="bulkPlaceList" style="max-height:50vh;overflow-y:auto"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-color)">
+                <label style="font-size:11px;font-weight:600;cursor:pointer"><input type="checkbox" id="bulkSelectAll" checked onchange="toggleBulkSelectAll()"> تحديد الكل</label>
+                <div class="form-actions" style="margin:0">
+                    <button class="btn btn-primary" onclick="confirmBulkPlace()">📌 وضع المحدد</button>
+                    <button class="btn btn-secondary" onclick="closeModal('bulkPlaceModal')">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة البريك -->
+    <div class="modal" id="breakModal">
+        <div class="modal-content" style="max-width:350px">
+            <h3 id="breakModalTitle">إضافة بريك</h3>
+            <input type="hidden" id="breakChildId">
+            <div id="breakCurrentInfo" style="margin-bottom:15px;padding:10px;background:var(--bg-tertiary);border-radius:var(--radius);font-size:13px"></div>
+            <div class="form-group">
+                <label>نوع الإيقاف:</label>
+                <select id="breakType">
+                    <option value="break">☕ بريك</option>
+                    <option value="sick">🤕 مرض / حالة خاصة</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>المدة:</label>
+                <div id="breakDurationBtns" style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="btn btn-secondary break-dur-btn" data-min="15">15 دقيقة</button>
+                    <button type="button" class="btn btn-secondary break-dur-btn active" data-min="30">30 دقيقة</button>
+                    <button type="button" class="btn btn-secondary break-dur-btn" data-min="60">ساعة</button>
+                    <button type="button" class="btn btn-secondary break-dur-btn" data-min="120">ساعتين</button>
+                    <button type="button" class="btn btn-secondary break-dur-btn" data-min="180">3 ساعات</button>
+                    <button type="button" class="btn btn-secondary break-dur-btn" data-min="240">4 ساعات</button>
+                </div>
+                <div id="breakDurationLabel" style="margin-top:6px;font-size:11px;font-weight:700;color:#8b5cf6;text-align:center">☕ البريك لمدة 30 دقيقة</div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="confirmBreak()">✅ تأكيد</button>
+                <button class="btn btn-danger" id="cancelBreakBtn" onclick="cancelBreak()" style="display:none">❌ إلغاء البريك</button>
+                <button class="btn btn-secondary" onclick="closeModal('breakModal')">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تفاصيل البريكات -->
+    <div class="modal" id="breakDetailsModal">
+        <div class="modal-content" style="max-width:400px">
+            <h3>📋 تفاصيل البريكات</h3>
+            <div id="breakDetailsContent" style="max-height:400px;overflow-y:auto"></div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" onclick="closeModal('breakDetailsModal')">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
     <script src="js/storage.js"></script>
-    <script src="js/timer.js"></script>
-    <script src="js/ui.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
